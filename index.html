@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏎️💨 Nguyen Ngoc Minh | F1 Telemetry Portfolio</title>
+  <meta name="description" content="Formula 1 Telemetry & International Economics Portfolio of Nguyen Ngoc Minh - FTU Student & F1 Analyst." />
+
+  <!-- STYLESHEET -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ========================================================== -->
+  <!-- 4K RED BULL RB22 LIVE WALLPAPER VIDEO BACKGROUND LAYER (60% OPACITY) -->
+  <!-- ========================================================== -->
+  <div class="f1-fixed-bg">
+    <video autoplay loop muted playsinline id="f1-bg-wallpaper-video" class="f1-fixed-bg-video">
+      <source src="./4k Red Bull 2026 RB22 Live Wallpaper _ With Download Link 4k _ F1 _ Max Verstappen _ 3840x2160 UHD.mp4" type="video/mp4">
+    </video>
+    <div class="f1-fixed-bg-overlay"></div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- FULLSCREEN CINEMATIC INTRO VIDEO OVERLAY -->
+  <!-- ========================================================== -->
+  <div id="full-video-intro" class="f1-intro-video-overlay">
+    <!-- CINEMATIC VIDEO PLAYER -->
+    <video id="cinematic-video-player" class="cinematic-video-player" autoplay muted playsinline preload="auto">
+      <source src="./intro.mp4" type="video/mp4">
+      <source src="./intro.webm" type="video/webm">
+      <source src="./intro.mov" type="video/quicktime">
+    </video>
+
+    <!-- INTRO OVERLAY CONTROLS -->
+    <div class="video-intro-controls">
+      <button id="btn-toggle-video-sound" class="btn-intro-action">🔊 UNMUTE SOUND</button>
+      <button id="btn-skip-video-intro" class="btn-intro-action">ENTER PORTFOLIO ⏩</button>
+    </div>
+
+    <!-- TITLE OVERLAY IF VIDEO IS LOADING OR MISSING -->
+    <div id="intro-video-fallback" class="intro-fallback-title" style="display: none;">
+      <h1>NGUYEN NGOC MINH</h1>
+      <p>🏎️ FORMULA 1 TELEMETRY PORTFOLIO</p>
+    </div>
+  </div>
+
+  <!-- Static F1 Car Cursor -->
+  <div id="f1-cursor" class="f1-cursor">🏎️</div>
+
+  <!-- Telemetry Top HUD Bar -->
+  <header id="hud" class="telemetry-bar">
+    <!-- BACKGROUND F1 THEME MUSIC AUDIO PLAYER -->
+    <audio id="f1-theme-audio" src="./New 2026 F1 Opening Titles.mp3" loop preload="auto"></audio>
+
+    <div class="hud-left">
+      <button id="btn-replay-intro" class="hud-btn" title="Replay Cinematic Intro Video">🎬 REPLAY INTRO</button>
+      <div class="hud-item"><span class="label">DRIVER:</span> <span class="val">Nguyen Ngoc Minh #63</span></div>
+      <div class="hud-item"><span class="label">COMPOUND:</span> <span class="val red">SOFT C5 🔴</span></div>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-item"><span class="label">TELEMETRY:</span> <span class="val green" id="hud-sector">SECTOR 1</span></div>
+      <button id="btn-music-toggle" class="hud-music-btn" title="F1 2026 Opening Theme Music">🎵 MUSIC OFF</button>
+      <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.4" class="hud-volume-slider" title="Theme Music Volume">
+    </div>
+  </header>
+
+  <!-- Canvas F1 Racing Animation -->
+  <div class="canvas-wrapper">
+    <canvas id="gameCanvas"></canvas>
+  </div>
+
+  <!-- HERO BANNER HEADER -->
+  <header class="hero-header-container">
+    <div class="hero-banner">
+      <img src="./header-bg.jpg" alt="F1 Circuit Header" class="hero-bg-img" onerror="this.src='https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1200&auto=format&fit=crop&q=80'" />
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <span class="hero-tag">🚥 TELEMETRY & DATA PORTFOLIO</span>
+          <h1>FTU ECONOMICS x FORMULA 1</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- SECTOR 1: OVERVIEW -->
+    <section id="about" class="world-section">
+      <div class="sector-header">
+        <span class="sector-code">[SECTOR 1]</span>
+        <h2>🟢 LIGHTS OUT & AWAY WE GO 🏁</h2>
+      </div>
+
+      <div class="card profile-card">
+        <div class="profile-header">
+          <div class="avatar-container">
+            <img src="./avatar.jpeg" alt="Nguyen Ngoc Minh" class="avatar-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80'" />
+            <span class="driver-number">#63</span>
+          </div>
+          <div class="profile-title">
+            <h1>Nguyen Ngoc Minh</h1>
+            <p class="subtitle">🏎️ INTERNATIONAL ECONOMICS STUDENT | F1 ANALYST & CREATOR</p>
+            <div class="quick-info">
+              <span>📧 nguyennminh.forwork@gmail.com</span>
+              <span>📞 +84 856 552 707</span>
+              <span>📍 Lang Thuong, Ha Noi</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="bio">
+          Motivated final-year International Economics and Business student at Foreign Trade University with strengths in business analysis, import-export operations, and digital marketing. Founder of <strong>Anfomy (11,000+ F1 Community)</strong>, combining data-driven analytical rigor with high-speed media execution. Seeking an internship in banking or e-commerce.
+        </p>
+
+        <!-- STAT METRICS HORIZONTAL GRID -->
+        <div class="stat-counter-grid">
+          <div class="stat-box">
+            <div class="stat-num" data-target="3.68" data-decimal="2">0.00</div>
+            <div class="stat-label">GPA (4.0 SCALE)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="02" data-pad="2">00</div>
+            <div class="stat-label">RESEARCH PAPERS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="11000" data-suffix="+">0</div>
+            <div class="stat-label">F1 COMMUNITY</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="04" data-pad="2">00</div>
+            <div class="stat-label">CAMPAIGNS LED</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <a href="#contact" class="btn">ENTER THE PADDOCK 🏁</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTOR 2: ACADEMY -->
+    <section id="education" class="world-section">
+      <div class="sector-header">
+        <span class="sector-code">[SECTOR 2]</span>
+        <h2>🏆 DRIVER ACADEMY 🛞</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-head-flex">
+          <div class="company-brand">
+            <img src="./logo-ftu.png" alt="FTU Logo" class="org-logo" onerror="this.src='https://via.placeholder.com/40/ff1801/ffffff?text=FTU'" />
+            <h3>🎓 FOREIGN TRADE UNIVERSITY (FTU)</h3>
+          </div>
+          <span class="badge">2023 - 2027</span>
+        </div>
+        <p class="highlight-text"><strong>MAJOR:</strong> INTERNATIONAL ECONOMICS AND BUSINESS</p>
+        <p class="highlight-text"><strong>ESTIMATED GRADUATION:</strong> APRIL 2027</p>
+        <p class="highlight-text"><strong>GPA:</strong> <span class="yellow-text">3.68 / 4.0</span> (~8.54 / 10)</p>
+
+        <h4 class="sub-heading margin-top-md">📚 EXCELLENT COURSES (4.0 / 4.0)</h4>
+        <div class="courses-grid">
+          <span class="course-chip">Taxation & Vietnamese Tax System</span>
+          <span class="course-chip">Research Methods in Economics & Business</span>
+          <span class="course-chip">International Trade Transactions</span>
+          <span class="course-chip">Brand Management in International Business</span>
+          <span class="course-chip">International Business Operations</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTOR 3: TRACK RECORD & PROJECTS -->
+    <section id="experience" class="world-section">
+      <div class="sector-header">
+        <span class="sector-code">[SECTOR 3]</span>
+        <h2>⏱️ TRACK RECORD & PROJECTS 🏁</h2>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">💼 PROFESSIONAL WORK EXPERIENCE</h3>
+        
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="item-header">
+            <div class="company-brand">
+              <img src="./logo-btm.png" alt="BTM JSC Logo" class="org-logo" onerror="this.src='https://via.placeholder.com/35/ff1801/ffffff?text=BTM'" />
+              <h4>📦 IMPORT INTERN — BAC MIEN TRUNG CONSTRUCTION INVESTMENT & TRADING JSC</h4>
+            </div>
+            <span class="time-tag">2025 - 2026</span>
+          </div>
+          <p class="desc">• Assisted in supplier sourcing, product evaluation, quotation analysis, and import cost calculations for international procurement activities.</p>
+          <p class="desc">• Coordinated import procedures from documentation and logistics tracking to customs clearance, delivery, payment, and document archiving.</p>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="item-header">
+            <h4>✏️ PRIVATE TUTOR — ENGLISH & MATHEMATICS</h4>
+            <span class="time-tag">2023 - PRESENT (3 YEARS)</span>
+          </div>
+          <p class="desc">• Designed customized lesson plans for English and Mathematics, improving students' analytical skills, exam performance, and fundamental comprehension.</p>
+          <p class="desc">• Built effective communication strategies, adapted teaching methodologies to individual learning paces, and fostered critical thinking.</p>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="timeline-item">
+          <div class="item-header">
+            <h4>🎙️ FOUNDER & CONTENT CREATOR — ANFOMY (FORMULA 1 COMMUNITY)</h4>
+            <span class="time-tag">2025 - PRESENT</span>
+          </div>
+          <p class="desc">• Built and managed a specialized Formula 1 content community reaching 11,000+ followers.</p>
+          <p class="desc">• Created technical analysis & race strategies content; partnered with Onion Gaming and TV360 on media projects.</p>
+        </div>
+
+        <!-- Job 4 -->
+        <div class="timeline-item">
+          <div class="item-header">
+            <div class="company-brand">
+              <img src="./logo-fil.jpg" alt="FIL Music Logo" class="org-logo" onerror="this.src='https://via.placeholder.com/35/10b981/ffffff?text=FIL'" />
+              <h4>🎬 TRANSLATOR & VIDEO EDITOR — FALL IN LUV MUSIC CHANNEL</h4>
+            </div>
+            <span class="time-tag">2019 - PRESENT</span>
+          </div>
+          <p class="desc">• Created localized music content through translation and video editing for multi-platform distribution.</p>
+          <p class="desc">• Contributed to channel reaching over 1M+ YouTube subscribers and 2.5M+ Facebook followers.</p>
+        </div>
+
+        <!-- ACADEMIC RESEARCH PROJECTS -->
+        <h3 class="section-title margin-top-lg">📊 ACADEMIC RESEARCH PROJECTS</h3>
+        
+        <div class="project-grid">
+          <!-- Project 1 -->
+          <div class="project-card-clean">
+            <div class="project-head">
+              <span class="project-tag">QUALITATIVE RESEARCH</span>
+            </div>
+            <h5>🛍️ E-Commerce Product Diversity</h5>
+            <p>Impact of Product Diversity on Consumer Purchasing Behavior across E-commerce Platforms in Vietnam (Qualitative research with 40 participants).</p>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card-clean">
+            <div class="project-head">
+              <span class="project-tag">ECONOMETRICS (ARIMA)</span>
+            </div>
+            <h5>📈 USD/VND Exchange Rate Forecasting</h5>
+            <p>Applied ARIMA time-series modeling to forecast USD/VND exchange rates for international trade & risk management decision-making.</p>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card-clean">
+            <div class="project-head">
+              <span class="project-tag">INTERNATIONAL MARKETING</span>
+            </div>
+            <h5>☕ Highlands Coffee South Korea Expansion</h5>
+            <p>Analyzed international marketing environment and market entry strategy for Highlands canned milk coffee penetration into South Korea.</p>
+          </div>
+        </div>
+
+        <!-- VOLUNTEER ACTIVITIES -->
+        <h3 class="section-title margin-top-lg">🤝 VOLUNTEER & COMMUNITY ACTIVITIES</h3>
+        <div class="timeline-item">
+          <div class="item-header">
+            <h4>🙋 STUDENT VOLUNTEER — SCHOOL OF ECONOMICS AND BUSINESS (FTU)</h4>
+            <span class="time-tag">2024</span>
+          </div>
+          <p class="desc">• Assisted incoming students with enrollment procedures, guided campus tours, and facilitated orientation events.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="item-header">
+            <h4>📢 MEDIA TEAM MEMBER — HAMRONG ENGLISH CLUB</h4>
+            <span class="time-tag">2020</span>
+          </div>
+          <p class="desc">• Produced educational English content and supported execution of club events and seasonal campaigns.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTOR 4: SPECS & SKILLS -->
+    <section id="skills" class="world-section">
+      <div class="sector-header">
+        <span class="sector-code">[SECTOR 4]</span>
+        <h2>🔧 CAR SETUP & SPECS 🛞</h2>
+      </div>
+
+      <div class="card">
+        <h3>⚡ TECHNICAL & HARD SKILLS SPECS</h3>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>💻 MICROSOFT OFFICE, CANVA & DIGITAL TOOLS</span>
+            <span class="percent">90%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>📝 BUSINESS DOCUMENTATION & ACADEMIC RESEARCH</span>
+            <span class="percent">90%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>📊 DATA SYNTHESIS, ORGANIZATION & TIME SERIES (ARIMA)</span>
+            <span class="percent">85%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>🗣️ ENGLISH & MATH INSTRUCTION / COMMUNICATION</span>
+            <span class="percent">88%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>🎬 VIDEO EDITING (CAPCUT, FILMORA) & CONTENT CREATION</span>
+            <span class="percent">85%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTOR 5: GALLERY -->
+    <section id="gallery" class="world-section">
+      <div class="sector-header">
+        <span class="sector-code">[SECTOR 5]</span>
+        <h2>📸 PADDOCK GALLERY 🏎️</h2>
+      </div>
+
+      <div class="card">
+        <h3>📸 FORMULA 1 & CREATIVE GALLERY</h3>
+        
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="./gallery-1.jpg" alt="F1 Track" onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&auto=format&fit=crop&q=60'" />
+            <div class="gallery-caption">🎓 F1 TRACK</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery-2.jpg" alt="Haas Driver" onerror="this.src='https://images.unsplash.com/photo-1511578314322-379afb476865?w=500&auto=format&fit=crop&q=60'" />
+            <div class="gallery-caption">🏆 HAAS DRIVER</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery-3.jpg" alt="RB21 Car" onerror="this.src='https://images.unsplash.com/photo-1542744094-3a317272018a?w=500&auto=format&fit=crop&q=60'" />
+            <div class="gallery-caption">🎙️ RB21</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIT WALL: CONTACT FORM -->
+    <section id="contact" class="world-section">
+      <div class="sector-header">
+        <span class="sector-code">[PIT WALL]</span>
+        <h2>📻 BOX, BOX! 🛑</h2>
+      </div>
+
+      <div class="contact-form-card">
+        <form id="portfolio-contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="contact-form-group">
+            <label class="contact-form-label">FULL NAME</label>
+            <input type="text" id="contact-name" placeholder="John Doe" class="contact-form-input" required />
+          </div>
+
+          <div class="contact-form-group">
+            <label class="contact-form-label">YOUR EMAIL</label>
+            <input type="email" id="contact-email" placeholder="name@email.com" class="contact-form-input" required />
+          </div>
+
+          <div class="contact-form-group">
+            <label class="contact-form-label">RADIO MESSAGE</label>
+            <textarea id="contact-message" placeholder="Your message for the paddock..." rows="4" class="contact-form-input" required></textarea>
+          </div>
+
+          <button type="submit" class="contact-form-btn" id="btn-submit-form">TRANSMIT MESSAGE 📻</button>
+        </form>
+
+        <p class="contact-form-note">* Demo Form — Connect to Formspree / mailto or custom backend for live messaging.</p>
+
+        <!-- DIRECT CONTACT CHANNELS -->
+        <div class="contact-buttons" style="margin-top: 24px; justify-content: center;">
+          <a href="mailto:nguyennminh.forwork@gmail.com" class="btn" style="background: rgba(15,20,28,0.85); color: #fff; transform: none; border: 1px solid rgba(255,255,255,0.2);">📧 nguyennminh.forwork@gmail.com</a>
+          <a href="tel:+84856552707" class="btn" style="background: rgba(15,20,28,0.85); color: #fff; transform: none; border: 1px solid rgba(255,255,255,0.2);">📞 +84 856 552 707</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCRIPT -->
+  <script src="./main.js"></script>
+</body>
+</html>
